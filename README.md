@@ -6,7 +6,7 @@
 
 **Built by Team Artemis for the iQOO Builders Cup 2026 · Open Innovation track**
 
-[Download the APK](https://artemis.vercel.app) · Android 8.0+ · v1.4 · No account, no API keys, no paid services
+[Download the APK](https://artemis-site-orcin.vercel.app) · Android 8.0+ · v1.4 · No account, no API keys, no paid services
 
 </div>
 
