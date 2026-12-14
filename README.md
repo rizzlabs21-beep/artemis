@@ -4,9 +4,9 @@
 
 ### A women's safety app that keeps listening when you can't reach your phone
 
-**Built by Team Artemis for the iQOO Builders Cup 2026 · Open Innovation track**
+**Built by team BROS4HER for the iQOO Builders Cup 2026 · Open Innovation track**
 
-[Download the APK](https://artemis-site-orcin.vercel.app) · Android 8.0+ · v1.4 · No account, no API keys, no paid services
+[Download the APK](https://artemis-site-orcin.vercel.app) · [Project brief](https://artemis-site-orcin.vercel.app/brief) · Android 8.0+ · v1.4 · No account, no API keys, no paid services
 
 </div>
 
@@ -120,7 +120,7 @@ LITE=1 VC=7 VN=1.4-lite android/build.sh  # without the SMS permission
 
 **Install note:** Google Play Protect may warn about an unknown app. Tap **More details → Install anyway**. The Lite APK has no SMS permission and is less likely to be blocked; it opens your messaging app with the SOS text filled in instead.
 
-## Team Artemis
+## Team BROS4HER
 
 Built for the **iQOO Builders Cup 2026**, Open Innovation track.
 
