@@ -1,0 +1,9 @@
+node_modules/
+web/data/
+android/build/
+android/assets/
+*.apk
+*.jks
+*.keystore
+.DS_Store
+__pycache__/

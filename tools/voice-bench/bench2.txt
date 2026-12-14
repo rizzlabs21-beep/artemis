@@ -1,0 +1,60 @@
+en | or: purple elephant on the roof: detected 51/60 · false alarms 0/40
+en | or: the yellow kite is flying: detected 60/60 · false alarms 0/40
+en | or: orange tiger in the garden: detected 60/60 · false alarms 0/40
+en | or: my green parrot is singing: detected 56/60 · false alarms 0/40
+en | or: silver moon over the river: detected 7/60 · false alarms 0/40
+en | or: pink balloon in the sky: detected 57/60 · false alarms 0/40
+en | or: blue butterfly on the window: detected 49/60 · false alarms 0/40
+en | or: red umbrella at noon: detected 56/60 · false alarms 0/40
+en | or: mango pickle is too spicy: detected 50/60 · false alarms 0/40
+en | or: is the blue parcel ready: detected 58/60 · false alarms 2/40
+en | or: golden fish in the pond: detected 48/60 · false alarms 0/40
+en | or: coconut tree near the temple: detected 59/60 · false alarms 0/40
+en | or: pineapple juice with ice: detected 60/60 · false alarms 0/40
+en | or: seven white horses running: detected 57/60 · false alarms 0/40
+en | or: my rabbit likes carrots: detected 60/60 · false alarms 1/40
+en | or: banana boat on the lake: detected 38/60 · false alarms 0/40
+en | or: the monkey ate my sandwich: detected 60/60 · false alarms 0/40
+en | or: chocolate pizza for breakfast: detected 60/60 · false alarms 0/40
+en | or: grandma loves purple flowers: detected 60/60 · false alarms 0/40
+en | or: the cricket bat is broken: detected 55/60 · false alarms 0/40
+hi | or: नीला पतंग उड़ रहा है: detected 0/40 · false alarms 0/40
+hi | or: हरा तोता गाना गाता है: detected 0/40 · false alarms 0/40
+hi | or: आम का अचार तीखा है: detected 0/40 · false alarms 0/40
+hi | or: पीला गुब्बारा आसमान में: detected 0/40 · false alarms 0/40
+hi | or: मेरी बिल्ली दूध पीती है: detected 0/40 · false alarms 0/40
+hi | or: गुलाबी हाथी छत पर: detected 0/40 · false alarms 0/40
+hi | or: नारियल का पेड़ मंदिर के पास: detected 0/40 · false alarms 0/40
+hi | or: सात सफ़ेद घोड़े दौड़ रहे हैं: detected 0/40 · false alarms 0/40
+hi | or: अनार का जूस ठंडा है: detected 0/40 · false alarms 0/40
+hi | or: चाँदी की थाली में रसगुल्ला: detected 0/40 · false alarms 0/40
+en | or: the orange cat is sleeping: detected 60/60 · false alarms 0/40
+en | or: my yellow bicycle is broken: detected 60/60 · false alarms 0/40
+en | or: the green mango is sour: detected 47/60 · false alarms 0/40
+en | or: my purple shoes are missing: detected 57/60 · false alarms 0/40
+en | or: the elephant is dancing: detected 49/60 · false alarms 0/40
+en | or: coffee with honey and lemon: detected 48/60 · false alarms 0/40
+en | or: the parrot ate my biscuit: detected 42/60 · false alarms 0/40
+en | or: the tiger is hungry tonight: detected 60/60 · false alarms 0/40
+en | or: my grandmother loves bananas: detected 59/60 · false alarms 1/40
+en | or: the purple tiger is sleeping: detected 56/60 · false alarms 0/40
+en | or: a rainbow over the mountain: detected 48/60 · false alarms 0/40
+en | or: yellow submarine in the ocean: detected 58/60 · false alarms 0/40
+en | or: the dolphin is swimming fast: detected 52/60 · false alarms 0/40
+en | or: lemon tea with ginger: detected 60/60 · false alarms 0/40
+en | or: my telescope is broken: detected 55/60 · false alarms 0/40
+en | or: the jungle book is on the table: detected 55/60 · false alarms 0/40
+en | or: the penguin is wearing a hat: detected 50/60 · false alarms 0/40
+en | or: tomato soup with butter: detected 36/60 · false alarms 0/40
+en | or: the giraffe is very tall: detected 58/60 · false alarms 0/40
+en | or: my laptop smells like popcorn: detected 60/60 · false alarms 0/40
+hi | or: नीला पतंग उड़ रहा है: detected 38/40 · false alarms 0/40
+hi | or: हरा तोता गाना गाता है: detected 27/40 · false alarms 0/40
+hi | or: आम का अचार तीखा है: detected 39/40 · false alarms 4/40
+hi | or: पीला गुब्बारा आसमान में: detected 26/40 · false alarms 0/40
+hi | or: मेरी बिल्ली दूध पीती है: detected 38/40 · false alarms 0/40
+hi | or: गुलाबी हाथी छत पर: detected 36/40 · false alarms 0/40
+hi | or: नारियल का पेड़ मंदिर के पास: detected 27/40 · false alarms 0/40
+hi | or: सात सफ़ेद घोड़े दौड़ रहे हैं: detected 37/40 · false alarms 0/40
+hi | or: अनार का जूस ठंडा है: detected 32/40 · false alarms 0/40
+hi | or: चाँदी की थाली में रसगुल्ला: detected 40/40 · false alarms 0/40

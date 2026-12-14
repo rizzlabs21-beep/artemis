@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111215">
+<meta name="referrer" content="no-referrer">
+<title>Artemis alert</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<script src="https://bash.tv/bash/v1.js" data-safe-area></script>
+<script src="/relay-cloud.js"></script>
+</head>
+<body>
+<main id="app"><p class="muted">Loading alert…</p></main>
+<script>
+'use strict';
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const q = new URLSearchParams(location.search);
+const id = q.get('id'), k = q.get('k');
+const fmt = (t) => new Date(t).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', timeZoneName: 'short' });
+const clock = (t) => new Date(t).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+function ago(t) { const s = Math.max(0, Math.round((Date.now() - t) / 1000)); if (s < 60) return s + 's ago'; const m = Math.round(s / 60); return m < 60 ? m + ' min ago' : Math.round(m / 60) + ' h ago'; }
+const maps = (l) => `https://www.google.com/maps/search/?api=1&query=${l.lat.toFixed(6)},${l.lng.toFixed(6)}`;
+const osm = (l) => { const d = 0.006; return `https://www.openstreetmap.org/export/embed.html?bbox=${l.lng - d},${l.lat - d},${l.lng + d},${l.lat + d}&layer=mapnik&marker=${l.lat},${l.lng}`; };
+const label = (x) => ({ ack: 'Acknowledged', enroute: 'On the way', message: 'Message', resolved: 'Marked resolved' }[x.kind] || 'Responded');
+let A = null, err = '', lastLocKey = '', myName = localStorage.getItem('artemis.contactName') || '';
+
+// r=c: the alert lives on the encrypted cloud relay; otherwise on this server
+const CLOUD = q.get('r') === 'c' && window.CloudRelay;
+if (CLOUD) { const KEY = 'artemis.track.' + id; let st = {}; try { st = JSON.parse(sessionStorage.getItem(KEY)) || {}; } catch {} CloudRelay.init({ get: () => st, save: () => { try { sessionStorage.setItem(KEY, JSON.stringify(st)); } catch {} } }); }
+async function call(method, path, body) {
+  if (CLOUD) return CloudRelay.api(method, path, body);
+  const r = await fetch(path, { method, headers: { 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || 'Not available');
+  return j;
+}
+async function load() {
+  try {
+    A = await call('GET', `/api/alerts/${encodeURIComponent(id)}?k=${encodeURIComponent(k)}`); err = '';
+  } catch (e) { err = e.network || e.message === 'Failed to fetch' ? 'Connection lost. Retrying…' : e.message; }
+  draw();
+}
+function draw() {
+  const app = $('#app');
+  if (!A) { app.innerHTML = `<h2>Artemis alert</h2><p class="muted">${esc(err || 'Loading…')}</p><p class="muted small">If she may be in danger and you can’t reach her, call 112.</p>`; return; }
+  const p = A.person || {}, l = A.location;
+  const locKey = l ? l.lat + ',' + l.lng : '';
+  const keepMap = locKey === lastLocKey && $('#map');
+  const mapHtml = keepMap ? $('#map').outerHTML : (l ? `<iframe id="map" class="map" src="${osm(l)}" title="Her location"></iframe>` : '');
+  lastLocKey = locKey;
+  const active = A.status === 'active';
+  const focused = document.activeElement?.id;
+  app.innerHTML = `
+  ${A.test ? '<div class="banner warn"><span><b>Test alert.</b> Not a real emergency. She is checking that Artemis works.</span></div>' : ''}
+  <div class="card ${A.test ? 'amber' : 'red'} stack" style="gap:6px">
+    <div class="row between"><span class="badge ${A.test ? 'amber' : 'red'}">${A.test ? 'Test' : active ? 'SOS · Active' : esc(A.status)}</span><span class="mono small muted">${esc(A.ref)}</span></div>
+    <h1>${esc(p.name)}</h1>
+    <p class="small">${A.test ? 'is testing her Artemis alert' : active ? 'sent an SOS and may need help' : 'is no longer in an active alert'}</p>
+    <p class="small muted">${fmt(A.clientTime || A.createdAt)}</p>
+    ${p.note ? `<p class="small">${esc(p.note)}</p>` : ''}
+  </div>
+  ${err ? `<div class="banner warn"><span>${esc(err)}</span></div>` : ''}
+  ${A.summary && A.summary.headline ? `<div class="card summary stack" style="gap:8px"><b class="small" style="letter-spacing:.06em;color:var(--amber)">INCIDENT SUMMARY · ${ago(A.summary.at)}</b><p><b>${esc(A.summary.headline)}</b></p>${(A.summary.points || []).length ? `<ul class="small">${A.summary.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}<p class="tiny muted">Generated on her phone from on-device AI signals.</p></div>` : ''}
+  ${l ? `${mapHtml}<div class="row wrap between"><span class="small">±${l.acc ?? '?'} m · updated ${ago(l.ts)}</span><a class="btn sm" href="${maps(l)}" target="_blank" rel="noopener">Open in Google Maps</a></div>` : '<div class="banner warn"><span>Her phone hasn’t shared a location yet.</span></div>'}
+  <div class="row">${p.phone ? `<a class="btn grow" href="tel:${esc(p.phone.replace(/[^\d+]/g, ''))}">Call her</a>` : ''}<a class="btn grow" href="tel:112">Call 112</a></div>
+  ${active ? `<div class="card stack"><h3>Let her know you’re responding</h3>
+    <input type="text" id="nm" placeholder="Your name" value="${esc(myName)}">
+    <div class="row"><button class="btn red grow" data-k="ack">I’ve seen this</button><button class="btn grow" data-k="enroute">On my way</button></div>
+    <p class="muted tiny">She sees your reply on her phone.</p></div>` : ''}
+  <div class="stack"><h3>Responses</h3>${A.acks.length ? A.acks.map((x) => `<div class="ack"><div class="row between"><b>${esc(x.name)}${x.role === 'cell' ? ' · ' + esc(x.org) : ''}</b><span class="tiny muted">${clock(x.t)}</span></div><p class="small">${label(x)}${x.message ? ': ' + esc(x.message) : ''}</p></div>`).join('') : '<p class="muted small">No one has responded yet.</p>'}</div>
+  <p class="muted tiny">Artemis does not contact police automatically.</p>`;
+  if (focused) $('#' + focused)?.focus();
+}
+document.addEventListener('input', (e) => { if (e.target.id === 'nm') { myName = e.target.value; localStorage.setItem('artemis.contactName', myName); } });
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-k]'); if (!b) return;
+  if (!myName.trim()) { $('#nm').focus(); $('#nm').placeholder = 'Enter your name first'; return; }
+  b.disabled = true;
+  try {
+    await call('POST', `/api/alerts/${encodeURIComponent(id)}/ack`, { k, kind: b.dataset.k, name: myName });
+    await load();
+  } catch (e2) { err = 'Not sent: ' + (e2.message || 'connection problem'); draw(); }
+});
+if (!id || !k) { err = 'This link is incomplete.'; draw(); } else { load(); setInterval(() => { if (!document.hidden) load(); }, CLOUD ? 7000 : 4000); }
+</script>
+</body>
+</html>
